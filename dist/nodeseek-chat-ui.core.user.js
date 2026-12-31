@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SeekChat Core
 // @namespace    https://www.nodeseek.com/
-// @version      7.29.35
+// @version      7.29.36
 // @description  将 NodeSeek 重构为零依赖 macOS 四栏群聊工作台：频道瀑布流、居中楼中楼、消息中心、热榜社交、星辰与投票卡片及个人中心悬浮窗。
 // @author       80hou
 // @match        https://www.nodeseek.com/*
@@ -534,7 +534,7 @@
     checkinToday: loadJson(LS.CHECKIN_TODAY, { date: "", gain: null, current: null, mode: "" }),
     _autoCheckinAttempted: false,
     updateInfo: {
-      current: (typeof GM_info !== "undefined" && GM_info.script && GM_info.script.version) || "7.29.35",
+      current: (typeof GM_info !== "undefined" && GM_info.script && GM_info.script.version) || "7.29.36",
       latest: "",
       installUrl: "",
       hasUpdate: false,
@@ -34155,7 +34155,7 @@
 
     return `
       ${root} {
-        --cat-print: ${dark ? "rgba(255, 167, 200, 0.045)" : "rgba(175, 42, 91, 0.045)"};
+        --cat-print: ${dark ? "rgba(255, 167, 200, 0.075)" : "rgba(175, 42, 91, 0.045)"};
         --cat-lift: 0 2px 6px ${dark ? "rgba(0, 0, 0, 0.24)" : "rgba(49, 25, 35, 0.055)"};
         --nsc-shadow: 0 18px 64px ${dark ? "rgba(0, 0, 0, 0.6)" : "rgba(49, 25, 35, 0.14)"};
         background: var(--nsc-bg) !important;
@@ -34216,50 +34216,50 @@
   registerTheme({
     id: "cat-dark",
     name: "墨影猫猫",
-    desc: "墨黑底、莓果色气泡与淡粉猫爪",
+    desc: "玫瑰奶茶深色底、樱花粉点缀与猫爪",
     baseScheme: "dark",
     order: 40,
     tokens: {
-      "--nsc-bg": "#111112",
-      "--nsc-bg-nav": "rgba(18, 18, 20, 0.90)",
-      "--nsc-bg-list": "rgba(14, 14, 15, 0.94)",
-      "--nsc-bg-chat": "rgba(16, 14, 15, 0.94)",
-      "--nsc-bg-right": "rgba(15, 15, 17, 0.94)",
-      "--nsc-bg-card": "#1a1a1d",
-      "--nsc-bubble-other": "#252224",
-      "--nsc-bubble-self": "#a83460",
+      "--nsc-bg": "#1c141a",
+      "--nsc-bg-nav": "rgba(34, 24, 31, 0.96)",
+      "--nsc-bg-list": "rgba(38, 26, 34, 0.97)",
+      "--nsc-bg-chat": "rgba(31, 21, 28, 0.97)",
+      "--nsc-bg-right": "rgba(36, 25, 33, 0.97)",
+      "--nsc-bg-card": "#382932",
+      "--nsc-bubble-other": "#49343f",
+      "--nsc-bubble-self": "#a83f69",
       "--nsc-bubble-self-text": "#ffffff",
-      "--nsc-bubble-op": "#231a1e",
-      "--nsc-thread-bg": "rgba(22, 22, 24, 0.94)",
-      "--nsc-quote-bg": "rgba(244, 143, 177, 0.075)",
-      "--nsc-border": "rgba(255, 255, 255, 0.105)",
-      "--nsc-text": "#f2f2f3",
-      "--nsc-muted": "#a1a1a8",
-      "--nsc-accent": "#f48fb1",
-      "--nsc-accent-soft": "rgba(244, 143, 177, 0.16)",
-      "--nsc-green": "#f48fb1",
+      "--nsc-bubble-op": "#402b36",
+      "--nsc-thread-bg": "rgba(48, 34, 43, 0.97)",
+      "--nsc-quote-bg": "rgba(255, 176, 203, 0.12)",
+      "--nsc-border": "rgba(255, 190, 211, 0.17)",
+      "--nsc-text": "#fff1f6",
+      "--nsc-muted": "#c6aab8",
+      "--nsc-accent": "#ffa9c7",
+      "--nsc-accent-soft": "rgba(255, 160, 194, 0.20)",
+      "--nsc-green": "#ffa9c7",
       "--nsc-danger": "#ff6b9d",
-      "--nsc-success": "#f48fb1",
-      "--nsc-hover": "rgba(255, 255, 255, 0.065)",
-      "--nsc-active-item": "rgba(244, 143, 177, 0.16)",
-      "--nsc-switch-track": "#161618",
+      "--nsc-success": "#ffa9c7",
+      "--nsc-hover": "rgba(255, 177, 205, 0.10)",
+      "--nsc-active-item": "rgba(255, 160, 194, 0.20)",
+      "--nsc-switch-track": "#2b1d26",
       "--nsc-switch-border": "rgba(255, 255, 255, 0.16)",
-      "--nsc-switch-inactive": "#a1a1a8",
-      "--nsc-switch-active-bg": "#2b2b30",
-      "--nsc-switch-active-text": "#f2f2f3",
+      "--nsc-switch-inactive": "#c6aab8",
+      "--nsc-switch-active-bg": "#4a3440",
+      "--nsc-switch-active-text": "#fff1f6",
       "--nsc-switch-divider": "rgba(255, 255, 255, 0.12)",
       "--nsc-seg-bg": "rgba(255, 255, 255, 0.08)",
       "--nsc-seg-border": "rgba(255, 255, 255, 0.10)",
-      "--nsc-seg-fg": "#a1a1a8",
-      "--nsc-seg-thumb-bg": "#2b2b30",
-      "--nsc-seg-thumb-fg": "#f2f2f3",
+      "--nsc-seg-fg": "#c6aab8",
+      "--nsc-seg-thumb-bg": "#4a3440",
+      "--nsc-seg-thumb-fg": "#fff1f6",
       "--nsc-sel-bg": "rgba(244, 143, 177, 0.34)",
       "--nsc-sel-fg": "#ffffff",
       "--nsc-sel-self-bg": "rgba(17, 17, 18, 0.56)",
       "--nsc-sel-self-fg": "#ffffff",
       "--nsc-sel-code-bg": "rgba(244, 143, 177, 0.32)",
       "--nsc-sel-code-fg": "#ffffff",
-      "--nsc-unread-dot-bg": "#f48fb1",
+      "--nsc-unread-dot-bg": "#ffa9c7",
       "--nsc-unread-dot-glow": "rgba(244, 143, 177, 0.44)",
     },
     extraCss: catWorkspaceCss("dark") + `

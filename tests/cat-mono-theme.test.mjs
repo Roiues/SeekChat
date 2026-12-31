@@ -199,6 +199,19 @@ test("cat-dark and cat-light register cleanly with lossless tokens and clean ext
   }
 });
 
+test("cat-dark uses rose-tinted surfaces without changing the light cat theme", () => {
+  const { ctx } = createThemeSandbox();
+  const dark = ctx.state.registry.themes.find((t) => t.id === "cat-dark");
+  const light = ctx.state.registry.themes.find((t) => t.id === "cat-light");
+  for (const key of ["--nsc-bg", "--nsc-bg-nav", "--nsc-bg-list", "--nsc-bg-chat", "--nsc-bg-right", "--nsc-bg-card", "--nsc-bubble-other"]) {
+    const [r, g, b] = parseColorRgb(dark.tokens[key]);
+    assert.ok(r > b && b > g, `${key} should have a rose tint`);
+  }
+  assert.equal(dark.tokens["--nsc-accent"], "#ffa9c7");
+  assert.equal(light.baseScheme, "light");
+  assert.ok(dark.extraCss.includes("rgba(255, 167, 200, 0.075)"));
+});
+
 test("cat-dark and cat-light strictly use ONLY black, white/grey, and pink colors", () => {
   const { ctx } = createThemeSandbox();
   const assertMonoOrPink = (val, label) => {
