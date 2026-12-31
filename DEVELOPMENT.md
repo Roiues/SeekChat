@@ -1,6 +1,6 @@
 # SeekChat 二次开发与架构规范
 
-- **当前基线**：`v7.29.34`（分支策略：`main` 存放正式发布版与基线 Tag；`dev` 分支用于日常测试与实验迭代，验证通过后合并至 `main`）
+- **当前基线**：`v7.29.35`（分支策略：`main` 存放正式发布版与基线 Tag；`dev` 分支用于日常测试与实验迭代，验证通过后合并至 `main`）
 - **目标平台**：NodeSeek（`https://www.nodeseek.com/*`、`https://nodeseek.com/*`）Tampermonkey / Violentmonkey
 - **构建产物**：`dist/nodeseek-chat-ui.user.js`、`dist/nodeseek-chat-ui.meta.js`（及 `node build.mjs --core` 生成的精简核心版 `dist/nodeseek-chat-ui.core.user.js` / `.core.meta.js`）
 - **工程定位**：零运行时依赖、词法模块化、插槽式可扩展、高性能并发安全、macOS 风格美化
@@ -201,6 +201,8 @@ body.nsc-app-active [.nsc-head-collapsed]
 ```
 
 ### 3.6 窄屏、顶栏与回复定位契约
+
+- 猫猫主题回归：切换墨影、雪团和内置主题，检查话题选中竖线、输入区焦点、本人气泡及阅读区猫爪底纹。四栏自定义背景继续使用原有伪元素。
 
 - **窄屏 `<= 768px` 与 `<= 860px`**：`<= 768px` 时默认 100% 全屏展示阅读区（`#nsc-shell-chat`），除顶部 `.nsc-mobile-bar` 外还提供固定在屏幕左右两侧中下部（`>= 44px` 命中区）的边缘拇指抓手（`#nsc-edge-nav-btn`、`#nsc-edge-list-btn`、`#nsc-edge-right-btn`）及半透明背景遮罩 `.nsc-mobile-scrim`；`<= 860px`（含 `769–860px`）同步开启右信息浮层抽屉与 `#nsc-edge-right-btn`。列表抽屉顶部新增固定开关 `#nsc-mobile-list-pin-btn`（`LS.MOBILE_LIST_PINNED` / `.is-mobile-list-pinned`），开启后以顶部 `34dvh` 分栏展示并允许点击主题直接切帖而不关闭列表。点击导航项自动切入帖子列表抽屉，点击遮罩、`Escape` 或非固定态选帖自动收起且不改桌面 `state.paneCollapsed` 折叠偏好。`header` 在窄屏自适应流式排布，不悬浮遮挡 `.nsc-mobile-bar` 或挤变形官方三横杠菜单；点击顶栏（含移动菜单）分区链接或外部 SPA 路由切换时，`resolveChannelIdFromPath` 自动同步 `state.activeChannel`。
 - **顶栏尖括号**：桌面在原站顶栏收起，在阅读标题区展开；手机复用现有导航行。不得新增桌面工具行；展开、切回原版不依赖左栏或悬停，键盘焦点返回仍可见的控件。

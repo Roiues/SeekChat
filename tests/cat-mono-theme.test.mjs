@@ -260,15 +260,20 @@ test("applyThemeMode switches cleanly between cat-dark, cat-light, and built-ins
   assert.equal(document.body.classList.contains("dark-layout"), false);
   assert.equal(document.body.classList.contains("nsc-theme-dusk"), false);
 
+  ctx.applyThemeMode("light");
+  assert.equal(document.body.dataset.nscTheme, "light");
+  assert.equal(lsStore.get("nsc_v7_theme"), "light");
+
   const stEl = headNodes.find((n) => n.id === "nsc-registered-themes-style");
   assert.ok(stEl, "#nsc-registered-themes-style must be emitted");
   assert.ok(stEl.textContent.includes('body.nsc-app-active[data-nsc-theme="cat-dark"]'));
   assert.ok(stEl.textContent.includes('body.nsc-app-active[data-nsc-theme="cat-light"]'));
 });
 
-test("src/00-meta.js bumps version to 7.29.34 and keeps Roiues/SeekChat fork URLs", () => {
+test("src/00-meta.js tracks package version and keeps Roiues/SeekChat fork URLs", () => {
   const metaSrc = fs.readFileSync(path.join(ROOT, "src/00-meta.js"), "utf8");
-  assert.match(metaSrc, /^\/\/\s*@version\s+7\.29\.34$/m);
+  assert.equal(metaSrc.match(/^\/\/\s*@version\s+(\S+)$/m)?.[1],
+    JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).version);
   assert.match(metaSrc, /^\/\/\s*@updateURL\s+https:\/\/raw\.githubusercontent\.com\/Roiues\/SeekChat\/main\/dist\/nodeseek-chat-ui\.meta\.js$/m);
   assert.match(metaSrc, /^\/\/\s*@downloadURL\s+https:\/\/raw\.githubusercontent\.com\/Roiues\/SeekChat\/main\/dist\/nodeseek-chat-ui\.user\.js$/m);
 });
