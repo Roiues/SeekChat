@@ -1,6 +1,6 @@
 # SeekChat 二次开发与架构规范
 
-- **当前基线**：`v7.29.33`（分支策略：`main` 存放正式发布版与基线 Tag；`dev` 分支用于日常测试与实验迭代，验证通过后合并至 `main`）
+- **当前基线**：`v7.29.34`（分支策略：`main` 存放正式发布版与基线 Tag；`dev` 分支用于日常测试与实验迭代，验证通过后合并至 `main`）
 - **目标平台**：NodeSeek（`https://www.nodeseek.com/*`、`https://nodeseek.com/*`）Tampermonkey / Violentmonkey
 - **构建产物**：`dist/nodeseek-chat-ui.user.js`、`dist/nodeseek-chat-ui.meta.js`（及 `node build.mjs --core` 生成的精简核心版 `dist/nodeseek-chat-ui.core.user.js` / `.core.meta.js`）
 - **工程定位**：零运行时依赖、词法模块化、插槽式可扩展、高性能并发安全、macOS 风格美化
@@ -68,7 +68,7 @@
     ├── 08-profile-right/          # 名片与右栏层（01 资料粉丝时间调度 / 02 空间与名片 / 03 右栏书签 / 04 个人中心与签到）
     ├── themes/                    # 主题插槽目录（build.mjs 自动扫描，custom-* 后置加载）
     │   ├── mac-default.js         # 默认 macOS 浅色 / 黄昏护眼 / 分层暗黑主题包
-    │   └── custom-starry-night.js # 静谧深空「暗夜星空」主题包（暖星辉金与绒紫，无蓝光）
+    │   └── custom-cat-mono.js     # 墨影猫猫 / 雪团猫猫黑白粉主题包（纯黑白 + 樱花粉，带淡猫爪底纹）
     ├── plugins/                   # 功能插件插槽目录（build.mjs 自动扫描，custom-* 后置加载）
     │   ├── core-hub-analytics.js  # 鸡腿 100 页统计与全量星辰账本分析器插件（--core 排除）
     │   ├── core-right-services.js # 补货监控 (stockping)、Seek.li OpenAPI 收件箱与官方中介助手插件（--core 排除）

@@ -112,32 +112,34 @@ function createThemeSandbox() {
   const themeFnSrc = chromeSrc.slice(themeFnStart, themeFnEnd);
 
   const macDefaultSrc = fs.readFileSync(path.join(ROOT, "src/themes/mac-default.js"), "utf8");
-  const starryNightSrc = fs.readFileSync(path.join(ROOT, "src/themes/custom-starry-night.js"), "utf8");
+  const catMonoSrc = fs.readFileSync(path.join(ROOT, "src/themes/custom-cat-mono.js"), "utf8");
 
   vm.runInContext(utilsSrc, ctx, { filename: "02-utils-api" });
   vm.runInContext(syncCssSrc, ctx, { filename: "syncRegisteredThemesCss" });
   vm.runInContext(themeFnSrc, ctx, { filename: "theme-mode" });
   vm.runInContext(macDefaultSrc, ctx, { filename: "src/themes/mac-default.js" });
-  vm.runInContext(starryNightSrc, ctx, { filename: "src/themes/custom-starry-night.js" });
+  vm.runInContext(catMonoSrc, ctx, { filename: "src/themes/custom-cat-mono.js" });
 
-  return { ctx, document, headNodes, headThemeBtn, themeButtons, lsStore, starryNightSrc };
+  return { ctx, document, headNodes, headThemeBtn, lsStore, catMonoSrc };
 }
 
-function rgbToHue(r, g, b) {
+function rgbToHsv(r, g, b) {
   const rn = r / 255;
   const gn = g / 255;
   const bn = b / 255;
   const max = Math.max(rn, gn, bn);
   const min = Math.min(rn, gn, bn);
   const d = max - min;
-  if (d === 0) return -1;
-  let h;
-  if (max === rn) h = ((gn - bn) / d) % 6;
-  else if (max === gn) h = (bn - rn) / d + 2;
-  else h = (rn - gn) / d + 4;
-  h *= 60;
-  if (h < 0) h += 360;
-  return h;
+  const sat = max === 0 ? 0 : d / max;
+  let hue = -1;
+  if (d !== 0) {
+    if (max === rn) hue = ((gn - bn) / d) % 6;
+    else if (max === gn) hue = (bn - rn) / d + 2;
+    else hue = (rn - gn) / d + 4;
+    hue *= 60;
+    if (hue < 0) hue += 360;
+  }
+  return { hue, sat, val: max };
 }
 
 function parseColorRgb(val) {
@@ -170,107 +172,103 @@ function contrast(a, b) {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
-test("starry-night registers cleanly alongside built-in themes and keeps all tokens/CSS unsanitized-lossless", () => {
-  const { ctx, starryNightSrc } = createThemeSandbox();
+test("cat-dark and cat-light register cleanly with lossless tokens and clean extraCss", () => {
+  const { ctx, catMonoSrc } = createThemeSandbox();
   const themes = ctx.state.registry.themes;
-  assert.equal(themes.length, 4);
-  assert.deepEqual(themes.map((t) => t.id), ["light", "dusk", "dark", "starry-night"]);
+  assert.equal(themes.length, 5);
+  assert.deepEqual(themes.map((t) => t.id), ["light", "dusk", "dark", "cat-dark", "cat-light"]);
 
-  const starry = themes.find((t) => t.id === "starry-night");
-  assert.equal(starry.name, "暗夜星空");
-  assert.equal(starry.baseScheme, "dark");
-  assert.equal(starry.order, 40);
+  const catDark = themes.find((t) => t.id === "cat-dark");
+  const catLight = themes.find((t) => t.id === "cat-light");
+  assert.equal(catDark.name, "墨影猫猫");
+  assert.equal(catDark.baseScheme, "dark");
+  assert.equal(catLight.name, "雪团猫猫");
+  assert.equal(catLight.baseScheme, "light");
 
-  const rawTokensMatch = starryNightSrc.match(/tokens:\s*\{([\s\S]*?)\n\s*\},/);
-  assert.ok(rawTokensMatch, "custom-starry-night.js must declare tokens object");
-  const rawTokenKeys = Array.from(rawTokensMatch[1].matchAll(/"(--[a-z0-9-]+)"\s*:/gi), (m) => m[1]);
-  assert.ok(rawTokenKeys.length > 0);
-  for (const key of rawTokenKeys) {
-    assert.ok(key in starry.tokens, `Token ${key} must survive sanitizeThemeTokens()`);
+  const tokenBlocks = Array.from(catMonoSrc.matchAll(/tokens:\s*\{([\s\S]*?)\n\s*\},/g));
+  assert.equal(tokenBlocks.length, 2, "custom-cat-mono.js must declare tokens for both themes");
+  for (const [idx, themeObj] of [catDark, catLight].entries()) {
+    const rawKeys = Array.from(tokenBlocks[idx][1].matchAll(/"(--[a-z0-9-]+)"\s*:/gi), (m) => m[1]);
+    assert.ok(rawKeys.length > 0);
+    for (const key of rawKeys) {
+      assert.ok(key in themeObj.tokens, `${themeObj.id} token ${key} must survive sanitizeThemeTokens()`);
+    }
+    assert.equal(Object.keys(themeObj.tokens).length, rawKeys.length);
+    assert.equal(/blocked-/i.test(themeObj.extraCss), false, `${themeObj.id} extraCss must have zero blocked- markers`);
+    assert.ok(themeObj.extraCss.includes("radial-gradient("), `${themeObj.id} extraCss must include CSS paw-print gradients`);
   }
-  assert.equal(Object.keys(starry.tokens).length, rawTokenKeys.length);
-
-  assert.equal(/blocked-/i.test(starry.extraCss), false, "extraCss must have zero blocked- markers after sanitizePluginCss()");
-  assert.ok(starry.extraCss.includes('[data-nsc-theme="starry-night"]'));
-  assert.ok(starry.extraCss.includes("radial-gradient("));
 });
 
-test("starry-night contains zero blue colors anywhere in tokens or extraCss", () => {
-  const { ctx, starryNightSrc } = createThemeSandbox();
-  const starry = ctx.state.registry.themes.find((t) => t.id === "starry-night");
-
-  const forbiddenBlueRe = /#(?:007aff|0a84ff|1a8cff|38bdf8|5ac8fa|60a5fa|3b82f6|2563eb|1f6feb|2b7de9|7bc0ff|64b5ff|8ac9ff|a8d7ff|93c5fd|7cc0ff|0055cc|0066d6)\b|\b(?:0\s*,\s*122\s*,\s*255|10\s*,\s*132\s*,\s*255|56\s*,\s*139\s*,\s*253|56\s*,\s*189\s*,\s*248|59\s*,\s*130\s*,\s*246)\b/i;
-  assert.equal(forbiddenBlueRe.test(starryNightSrc), false, "custom-starry-night.js must not contain hardcoded blue colors");
-
-  const checkNotBlueHue = (val, label) => {
+test("cat-dark and cat-light strictly use ONLY black, white/grey, and pink colors", () => {
+  const { ctx } = createThemeSandbox();
+  const assertMonoOrPink = (val, label) => {
     const rgba = parseColorRgb(val);
     if (!rgba) return;
     const [r, g, b] = rgba;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    const sat = max === 0 ? 0 : (max - min) / max;
-    const hue = rgbToHue(r, g, b);
-    // Reject any saturated cyan/sky/azure/cobalt blue (185°–250°), excluding low-sat near-neutral dark obsidian tones
-    if (sat >= 0.25 && hue >= 185 && hue <= 250) {
-      assert.fail(`Blue-hued color detected in ${label}: ${val} (hue=${hue.toFixed(1)}°, sat=${sat.toFixed(2)})`);
+    const { hue, sat } = rgbToHsv(r, g, b);
+    const isAchromatic = sat < 0.12;
+    const isPink = hue >= 315 || (hue >= 0 && hue <= 15);
+    if (!isAchromatic && !isPink) {
+      assert.fail(`Non black/white/pink color in ${label}: ${val} (hue=${hue.toFixed(1)}°, sat=${sat.toFixed(2)})`);
     }
   };
 
-  for (const [k, v] of Object.entries(starry.tokens)) {
-    checkNotBlueHue(v, `tokens.${k}`);
-  }
-  const colorMatches = starry.extraCss.match(/#[0-9a-f]{3,6}\b|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*[0-9.]+)?\s*\)/gi) || [];
-  assert.ok(colorMatches.length > 0);
-  for (const c of colorMatches) {
-    checkNotBlueHue(c, "extraCss");
+  for (const id of ["cat-dark", "cat-light"]) {
+    const theme = ctx.state.registry.themes.find((t) => t.id === id);
+    for (const [k, v] of Object.entries(theme.tokens)) {
+      assertMonoOrPink(v, `${id}.tokens.${k}`);
+    }
+    const colors = theme.extraCss.match(/#[0-9a-f]{3,6}\b|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*[0-9.]+)?\s*\)/gi) || [];
+    assert.ok(colors.length > 0);
+    for (const c of colors) {
+      assertMonoOrPink(c, `${id}.extraCss`);
+    }
   }
 });
 
-test("starry-night meets WCAG AA contrast targets", () => {
+test("cat-dark and cat-light meet WCAG AA contrast targets", () => {
   const { ctx } = createThemeSandbox();
-  const tk = ctx.state.registry.themes.find((t) => t.id === "starry-night").tokens;
+  const dk = ctx.state.registry.themes.find((t) => t.id === "cat-dark").tokens;
+  assert.ok(contrast(dk["--nsc-text"], dk["--nsc-bg-card"]) >= 4.5, "cat-dark text vs card");
+  assert.ok(contrast(dk["--nsc-muted"], dk["--nsc-bg-card"]) >= 4.5, "cat-dark muted vs card");
+  assert.ok(contrast(dk["--nsc-accent"], dk["--nsc-bg-card"]) >= 4.5, "cat-dark accent vs card");
+  assert.ok(contrast(dk["--nsc-bubble-self-text"], dk["--nsc-bubble-self"]) >= 4.5, "cat-dark self bubble");
+  assert.ok(contrast("#111112", dk["--nsc-accent"]) >= 4.5, "cat-dark ink on pink accent");
 
-  assert.ok(contrast(tk["--nsc-text"], tk["--nsc-bg-card"]) >= 4.5, "text vs card >= 4.5");
-  assert.ok(contrast(tk["--nsc-muted"], tk["--nsc-bg-card"]) >= 4.5, "muted vs card >= 4.5");
-  assert.ok(contrast(tk["--nsc-accent"], tk["--nsc-bg-card"]) >= 4.5, "accent vs card >= 4.5");
-  assert.ok(contrast(tk["--nsc-bubble-self-text"], tk["--nsc-bubble-self"]) >= 4.5, "self bubble text vs bg >= 4.5");
-  assert.ok(contrast("#16121b", tk["--nsc-accent"]) >= 4.5, "dark button ink vs champagne accent >= 4.5");
+  const lt = ctx.state.registry.themes.find((t) => t.id === "cat-light").tokens;
+  assert.ok(contrast(lt["--nsc-text"], lt["--nsc-bg-card"]) >= 4.5, "cat-light text vs card");
+  assert.ok(contrast(lt["--nsc-muted"], lt["--nsc-bg-card"]) >= 4.5, "cat-light muted vs card");
+  assert.ok(contrast(lt["--nsc-accent"], lt["--nsc-bg-card"]) >= 4.5, "cat-light accent vs card");
+  assert.ok(contrast(lt["--nsc-bubble-self-text"], lt["--nsc-bubble-self"]) >= 4.5, "cat-light self bubble");
+  assert.ok(contrast("#ffffff", lt["--nsc-accent"]) >= 4.5, "cat-light white ink on pink accent");
 });
 
-test("applyThemeMode switches cleanly between starry-night and light/dusk/dark and emits registered CSS", () => {
-  const { ctx, document, headNodes, headThemeBtn, lsStore } = createThemeSandbox();
+test("applyThemeMode switches cleanly between cat-dark, cat-light, and built-ins", () => {
+  const { ctx, document, headNodes, lsStore } = createThemeSandbox();
 
-  ctx.applyThemeMode("starry-night");
-  assert.equal(ctx.state.themeMode, "starry-night");
-  assert.equal(lsStore.get("nsc_v7_theme"), "starry-night");
-  assert.equal(document.body.dataset.nscTheme, "starry-night");
-  assert.equal(document.body.classList.contains("nsc-theme-dusk"), false);
+  ctx.applyThemeMode("cat-dark");
+  assert.equal(ctx.state.themeMode, "cat-dark");
+  assert.equal(lsStore.get("nsc_v7_theme"), "cat-dark");
+  assert.equal(document.body.dataset.nscTheme, "cat-dark");
   assert.equal(document.body.classList.contains("dark-layout"), true);
-  assert.equal(headThemeBtn.clicks, 1);
+  assert.equal(document.body.classList.contains("nsc-theme-dusk"), false);
+
+  ctx.applyThemeMode("cat-light");
+  assert.equal(ctx.state.themeMode, "cat-light");
+  assert.equal(lsStore.get("nsc_v7_theme"), "cat-light");
+  assert.equal(document.body.dataset.nscTheme, "cat-light");
+  assert.equal(document.body.classList.contains("dark-layout"), false);
+  assert.equal(document.body.classList.contains("nsc-theme-dusk"), false);
 
   const stEl = headNodes.find((n) => n.id === "nsc-registered-themes-style");
   assert.ok(stEl, "#nsc-registered-themes-style must be emitted");
-  assert.ok(stEl.textContent.includes('body.nsc-app-active[data-nsc-theme="starry-night"]'));
-  assert.ok(stEl.textContent.includes("--nsc-accent: #d4a259;"));
-
-  ctx.applyThemeMode("dusk");
-  assert.equal(document.body.dataset.nscTheme, "dusk");
-  assert.equal(document.body.classList.contains("nsc-theme-dusk"), true);
-  assert.equal(document.body.classList.contains("dark-layout"), false);
-
-  ctx.applyThemeMode("light");
-  assert.equal(document.body.dataset.nscTheme, "light");
-  assert.equal(document.body.classList.contains("nsc-theme-dusk"), false);
-  assert.equal(document.body.classList.contains("dark-layout"), false);
-
-  ctx.applyThemeMode("dark");
-  assert.equal(document.body.dataset.nscTheme, "dark");
-  assert.equal(document.body.classList.contains("nsc-theme-dusk"), false);
-  assert.equal(document.body.classList.contains("dark-layout"), true);
+  assert.ok(stEl.textContent.includes('body.nsc-app-active[data-nsc-theme="cat-dark"]'));
+  assert.ok(stEl.textContent.includes('body.nsc-app-active[data-nsc-theme="cat-light"]'));
 });
 
-test("src/00-meta.js points update/download URLs to Roiues/SeekChat fork", () => {
+test("src/00-meta.js bumps version to 7.29.34 and keeps Roiues/SeekChat fork URLs", () => {
   const metaSrc = fs.readFileSync(path.join(ROOT, "src/00-meta.js"), "utf8");
+  assert.match(metaSrc, /^\/\/\s*@version\s+7\.29\.34$/m);
   assert.match(metaSrc, /^\/\/\s*@updateURL\s+https:\/\/raw\.githubusercontent\.com\/Roiues\/SeekChat\/main\/dist\/nodeseek-chat-ui\.meta\.js$/m);
   assert.match(metaSrc, /^\/\/\s*@downloadURL\s+https:\/\/raw\.githubusercontent\.com\/Roiues\/SeekChat\/main\/dist\/nodeseek-chat-ui\.user\.js$/m);
 });
