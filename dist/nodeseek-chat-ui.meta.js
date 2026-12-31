@@ -27,6 +27,6 @@
 // @connect      stockping.meowvps.com
 // @connect      agent-api.nodeseek.org
 // @connect      agent.nodeseek.org
-// @updateURL    https://raw.githubusercontent.com/suifeng2026/SeekChat/main/dist/nodeseek-chat-ui.meta.js
-// @downloadURL  https://raw.githubusercontent.com/suifeng2026/SeekChat/main/dist/nodeseek-chat-ui.user.js
+// @updateURL    https://raw.githubusercontent.com/Roiues/SeekChat/main/dist/nodeseek-chat-ui.meta.js
+// @downloadURL  https://raw.githubusercontent.com/Roiues/SeekChat/main/dist/nodeseek-chat-ui.user.js
 // ==/UserScript==

@@ -67,7 +67,8 @@
     ├── 07-post-chat/              # 群聊阅读核心层（01 解析建树与引用同色 / 02 分块渲染与高楼去水合 / 03 双向瀑布流与定位导航 / 04 互动置顶与编辑弹窗）
     ├── 08-profile-right/          # 名片与右栏层（01 资料粉丝时间调度 / 02 空间与名片 / 03 右栏书签 / 04 个人中心与签到）
     ├── themes/                    # 主题插槽目录（build.mjs 自动扫描，custom-* 后置加载）
-    │   └── mac-default.js         # 默认 macOS 浅色 / 黄昏护眼 / 分层暗黑主题包
+    │   ├── mac-default.js         # 默认 macOS 浅色 / 黄昏护眼 / 分层暗黑主题包
+    │   └── custom-starry-night.js # 静谧深空「暗夜星空」主题包（暖星辉金与绒紫，无蓝光）
     ├── plugins/                   # 功能插件插槽目录（build.mjs 自动扫描，custom-* 后置加载）
     │   ├── core-hub-analytics.js  # 鸡腿 100 页统计与全量星辰账本分析器插件（--core 排除）
     │   ├── core-right-services.js # 补货监控 (stockping)、Seek.li OpenAPI 收件箱与官方中介助手插件（--core 排除）

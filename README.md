@@ -4,13 +4,13 @@
 
 **面向 NodeSeek 的零依赖、插槽化、macOS 原生桌面级四栏群聊工作台。**
 
-[![Version](https://img.shields.io/badge/Version-v7.29.33-007aff.svg)](https://github.com/suifeng2026/SeekChat/releases)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-34c759.svg)](https://github.com/suifeng2026/SeekChat)
+[![Version](https://img.shields.io/badge/Version-v7.29.33-007aff.svg)](https://github.com/Roiues/SeekChat/releases)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-34c759.svg)](https://github.com/Roiues/SeekChat)
 [![Platform](https://img.shields.io/badge/Platform-NodeSeek-ff6b4a.svg)](https://www.nodeseek.com/)
-[![Themes](https://img.shields.io/badge/Appearance-Light%20%7C%20Dusk%20%7C%20Dark%20%7C%20Custom-5856d6.svg)](https://github.com/suifeng2026/SeekChat)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/suifeng2026/SeekChat/blob/main/LICENSE)
+[![Themes](https://img.shields.io/badge/Appearance-Light%20%7C%20Dusk%20%7C%20Dark%20%7C%20Custom-5856d6.svg)](https://github.com/Roiues/SeekChat)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Roiues/SeekChat/blob/main/LICENSE)
 
-[一键安装脚本](https://raw.githubusercontent.com/suifeng2026/SeekChat/main/dist/nodeseek-chat-ui.user.js) · [设计初衷与架构概览](#设计初衷与核心哲学) · [二次开发规范 (DEVELOPMENT.md)](https://github.com/suifeng2026/SeekChat/blob/main/DEVELOPMENT.md) · [MCP 联调指南 (MCP_AGENT_GUIDE.md)](https://github.com/suifeng2026/SeekChat/blob/main/MCP_AGENT_GUIDE.md)
+[一键安装脚本](https://raw.githubusercontent.com/Roiues/SeekChat/main/dist/nodeseek-chat-ui.user.js) · [设计初衷与架构概览](#设计初衷与核心哲学) · [二次开发规范 (DEVELOPMENT.md)](https://github.com/Roiues/SeekChat/blob/main/DEVELOPMENT.md) · [MCP 联调指南 (MCP_AGENT_GUIDE.md)](https://github.com/Roiues/SeekChat/blob/main/MCP_AGENT_GUIDE.md)
 
 </div>
 
@@ -34,7 +34,7 @@
 ### 1. 四栏可收缩桌面与外观体系
 - **macOS 四栏协同**：左侧版块与消息导航、中间双序列表瀑布流、主阅读区与编辑器、右侧生态面板自由伸缩，支持顶部主导航栏全局收起/展开以获得更大沉浸式阅读空间，双收缩左侧栏支持联动原版视图。
 - **混合全局搜索与 `[搜索 | 用户]` 内嵌切换**：中栏搜索框右侧内嵌 `[搜索 | 用户]` 模式胶囊，输入即时筛选本地缓存与已读足迹，回车直出结果并自动收起历史弹层；支持最多 8 条可换行胶囊与「清空」按钮，支持 `Escape` 退出与 `[当前分区 | 全站]` 切换。
-- **三态外观与自由定制**：内置浅色（Light）、黄昏护眼（Dusk）与分层暗黑（Dark），支持四分区独立背景图/透明度/模糊度调节、左侧导航四分区配色预设与微调，以及带 6 维 WCAG 对比度安全保护与实时预览的自定义配色编辑器。
+- **四态外观与自由定制**：内置浅色（Light）、黄昏护眼（Dusk）、分层暗黑（Dark）与无蓝光「暗夜星空（Starry Night）」主题，支持四分区独立背景图/透明度/模糊度调节、左侧导航四分区配色预设与微调，以及带 6 维 WCAG 对比度安全保护与实时预览的自定义配色编辑器。
 - **桌面个性化悬浮球**：支持按住拖拽记忆位置，并可切换默认图标、任意 UID 头像或自定义图片。
 - **独立十二栏工作台**：采用统一四字类目导航——`外观主题` / `分区皮肤` / `分区微调` / `栏位布局` / `精选版规` / `排版交互` / `原版样式` / `插件开关` / `动态插槽` / `流水管线` / `环境兼容` / `社区鸣谢`，全面收口高级配置与扩展开关，并支持帖子区右上角「版规 / 隐藏」快速切换阅读。
 
@@ -64,10 +64,10 @@
 ## 快速安装
 
 1. 安装浏览器脚本管理器：[Tampermonkey](https://www.tampermonkey.net/) 或 [Violentmonkey](https://violentmonkey.github.io/)（Chromium 浏览器请在扩展管理页开启开发者模式 / 允许运行用户脚本）。
-2. 点击直链安装：**[安装 SeekChat（GitHub Raw）](https://raw.githubusercontent.com/suifeng2026/SeekChat/main/dist/nodeseek-chat-ui.user.js)**。
+2. 点击直链安装：**[安装 SeekChat（GitHub Raw）](https://raw.githubusercontent.com/Roiues/SeekChat/main/dist/nodeseek-chat-ui.user.js)**。
 3. 刷新任意 NodeSeek 页面即自动启用；如需切换回原生布局，点击门图标。
 
-验证新功能可从 [dev 全量版直链](https://raw.githubusercontent.com/suifeng2026/SeekChat/dev/dist/nodeseek-chat-ui.user.js) 或 [dev 精简核心版直链 (`Core`)](https://raw.githubusercontent.com/suifeng2026/SeekChat/dev/dist/nodeseek-chat-ui.core.user.js) 手动覆盖安装；脚本内置自动更新源仍为 `main`。
+验证新功能可从 [dev 全量版直链](https://raw.githubusercontent.com/Roiues/SeekChat/dev/dist/nodeseek-chat-ui.user.js) 或 [dev 精简核心版直链 (`Core`)](https://raw.githubusercontent.com/Roiues/SeekChat/dev/dist/nodeseek-chat-ui.core.user.js) 手动覆盖安装；脚本内置自动更新源仍为 `main`。
 
 ---
 
@@ -144,4 +144,4 @@ npm run check
 
 ## 开源许可证
 
-本项目基于 [MIT License](https://github.com/suifeng2026/SeekChat/blob/main/LICENSE) 协议开源。
+本项目基于 [MIT License](https://github.com/Roiues/SeekChat/blob/main/LICENSE) 协议开源。
