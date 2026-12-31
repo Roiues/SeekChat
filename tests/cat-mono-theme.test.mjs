@@ -212,6 +212,20 @@ test("cat-dark uses rose-tinted surfaces without changing the light cat theme", 
   assert.ok(dark.extraCss.includes("rgba(255, 167, 200, 0.075)"));
 });
 
+test("cat decorations stay scoped, non-interactive, and do not occupy wallpaper pseudo-elements", () => {
+  const { ctx } = createThemeSandbox();
+  for (const id of ["cat-dark", "cat-light"]) {
+    const css = ctx.state.registry.themes.find((t) => t.id === id).extraCss;
+    assert.ok(css.includes(`[data-nsc-theme="${id}"] .nsc-chat-title-row::before`));
+    assert.match(css, /flex:\s*0 0 26px/);
+    assert.match(css, /pointer-events:\s*none/);
+    assert.match(css, /clip-path:\s*polygon\(/);
+    assert.ok(css.includes(`[data-nsc-theme="${id}"] .nsc-topic-item.is-selected`));
+    assert.match(css, /background-position:\s*right 6px bottom 4px/);
+    assert.ok(!css.includes(".nsc-pane-chat::before"));
+  }
+});
+
 test("cat-dark and cat-light strictly use ONLY black, white/grey, and pink colors", () => {
   const { ctx } = createThemeSandbox();
   const assertMonoOrPink = (val, label) => {

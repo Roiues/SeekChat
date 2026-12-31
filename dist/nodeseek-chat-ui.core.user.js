@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SeekChat Core
 // @namespace    https://www.nodeseek.com/
-// @version      7.29.36
+// @version      7.29.37
 // @description  将 NodeSeek 重构为零依赖 macOS 四栏群聊工作台：频道瀑布流、居中楼中楼、消息中心、热榜社交、星辰与投票卡片及个人中心悬浮窗。
 // @author       80hou
 // @match        https://www.nodeseek.com/*
@@ -534,7 +534,7 @@
     checkinToday: loadJson(LS.CHECKIN_TODAY, { date: "", gain: null, current: null, mode: "" }),
     _autoCheckinAttempted: false,
     updateInfo: {
-      current: (typeof GM_info !== "undefined" && GM_info.script && GM_info.script.version) || "7.29.36",
+      current: (typeof GM_info !== "undefined" && GM_info.script && GM_info.script.version) || "7.29.37",
       latest: "",
       installUrl: "",
       hasUpdate: false,
@@ -34171,7 +34171,29 @@
         background: var(--nsc-active-item);
         box-shadow: inset 3px 0 var(--nsc-accent);
       }
+      ${root} .nsc-topic-item.is-selected {
+        --cat-print: ${dark ? "rgba(255, 190, 211, 0.22)" : "rgba(175, 42, 91, 0.17)"};
+        background-image: ${paw(18, 19)};
+        background-repeat: no-repeat;
+        background-position: right 6px bottom 4px;
+        background-size: 38px 35px;
+      }
       ${root} .nsc-topic-item.is-selected .nsc-topic-title { color: var(--nsc-text); }
+      /* A decorative cat face takes its own flex slot; it never covers title or controls. */
+      ${root} .nsc-chat-title-row::before {
+        content: "";
+        display: block;
+        flex: 0 0 26px;
+        width: 26px;
+        height: 23px;
+        pointer-events: none;
+        clip-path: polygon(4% 2%, 31% 18%, 69% 18%, 96% 2%, 94% 69%, 84% 90%, 65% 100%, 35% 100%, 16% 90%, 6% 69%);
+        background:
+          radial-gradient(ellipse 2px 2.5px at 34% 55%, ${dark ? "#4a2838" : "#ffffff"} 95%, transparent),
+          radial-gradient(ellipse 2px 2.5px at 66% 55%, ${dark ? "#4a2838" : "#ffffff"} 95%, transparent),
+          radial-gradient(ellipse 2px 1.5px at 50% 72%, ${dark ? "#9c486b" : "#ffffff"} 95%, transparent),
+          var(--nsc-accent);
+      }
       ${root} .nsc-pane-chat {
         background-image: ${paw(42, 55)}, ${paw(176, 184)};
         background-size: 292px 268px;

@@ -4,7 +4,7 @@
 
 **面向 NodeSeek 的零依赖、插槽化、macOS 原生桌面级四栏群聊工作台。**
 
-[![Version](https://img.shields.io/badge/Version-v7.29.36-007aff.svg)](https://github.com/Roiues/SeekChat/releases)
+[![Version](https://img.shields.io/badge/Version-v7.29.37-007aff.svg)](https://github.com/Roiues/SeekChat/releases)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-34c759.svg)](https://github.com/Roiues/SeekChat)
 [![Platform](https://img.shields.io/badge/Platform-NodeSeek-ff6b4a.svg)](https://www.nodeseek.com/)
 [![Themes](https://img.shields.io/badge/Appearance-Light%20%7C%20Dusk%20%7C%20Dark%20%7C%20Custom-5856d6.svg)](https://github.com/Roiues/SeekChat)
@@ -34,7 +34,7 @@
 ### 1. 四栏可收缩桌面与外观体系
 - **macOS 四栏协同**：左侧版块与消息导航、中间双序列表瀑布流、主阅读区与编辑器、右侧生态面板自由伸缩，支持顶部主导航栏全局收起/展开以获得更大沉浸式阅读空间，双收缩左侧栏支持联动原版视图。
 - **混合全局搜索与 `[搜索 | 用户]` 内嵌切换**：中栏搜索框右侧内嵌 `[搜索 | 用户]` 模式胶囊，输入即时筛选本地缓存与已读足迹，回车直出结果并自动收起历史弹层；支持最多 8 条可换行胶囊与「清空」按钮，支持 `Escape` 退出与 `[当前分区 | 全站]` 切换。
-- **多态外观与自由定制**：内置浅色（Light）、黄昏护眼（Dusk）、分层暗黑（Dark）以及黑白粉双套猫猫主题「墨影猫猫（玫瑰深色底与樱花粉点缀）」与「雪团猫猫（雪白卡片与墨色气泡）」，支持四分区独立背景图/透明度/模糊度调节、左侧导航四分区配色预设与微调，以及带 6 维 WCAG 对比度安全保护与实时预览的自定义配色编辑器。
+- **多态外观与自由定制**：内置浅色（Light）、黄昏护眼（Dusk）、分层暗黑（Dark）以及黑白粉双套猫猫主题「墨影猫猫（玫瑰深色底、樱花粉点缀与猫耳猫爪装饰）」与「雪团猫猫（雪白卡片与墨色气泡）」，支持四分区独立背景图/透明度/模糊度调节、左侧导航四分区配色预设与微调，以及带 6 维 WCAG 对比度安全保护与实时预览的自定义配色编辑器。
 - **桌面个性化悬浮球**：支持按住拖拽记忆位置，并可切换默认图标、任意 UID 头像或自定义图片。
 - **独立十二栏工作台**：采用统一四字类目导航——`外观主题` / `分区皮肤` / `分区微调` / `栏位布局` / `精选版规` / `排版交互` / `原版样式` / `插件开关` / `动态插槽` / `流水管线` / `环境兼容` / `社区鸣谢`，全面收口高级配置与扩展开关，并支持帖子区右上角「版规 / 隐藏」快速切换阅读。
 
